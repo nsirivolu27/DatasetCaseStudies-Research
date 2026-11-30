@@ -8,8 +8,9 @@ Research papers and machine-learning experiments using Kaggle competition datase
 |---|---|
 | Knee MRI | [CNN Processing in Radiology](papers/rsna-knee-data-audit.pdf) |
 | ARC-AGI-2 | [Learning Rules from Examples](papers/arc-agi-2-research.pdf) |
+| Credit card fraud | [Ranking Performance and Paths to Improvement](papers/credit-card-fraud-research.pdf) |
 
-Both papers are complete. This does not indicate a completed competition submission.
+All three papers are complete. This does not indicate a completed competition submission.
 
 ## Current competition
 

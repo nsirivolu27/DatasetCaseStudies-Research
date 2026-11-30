@@ -1,0 +1,109 @@
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,textwidth=140mm,textheight=210mm,centering]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\urlstyle{same}
+\hypersetup{pdftitle={Credit Card Fraud Detection: Ranking Performance and Paths to Improvement},pdfauthor={Nihal Sirivolu}}
+\begin{document}
+\title{\texorpdfstring{Credit Card Fraud Detection:\\Ranking Performance and Paths to Improvement}{Credit Card Fraud Detection: Ranking Performance and Paths to Improvement}}
+\titlerunning{Credit Card Fraud Detection}
+\author{Nihal Sirivolu}
+\authorrunning{Nihal Sirivolu}
+\institute{\email{sirivolun@gmail.com}}
+\maketitle
+\begin{abstract}
+This study compares linear, spline, and tree-based models for credit card fraud detection on synthetic competition data. LightGBM achieved local ROC-AUC 0.9442992026859772, narrowly exceeding baseline CatBoost on a shared development holdout. Repeated model comparison limits the interpretation of that difference. A higher-scoring inner-validation blend remained unevaluated on the outer holdout. We explain the model mathematics and propose improvements in validation, feature testing, calibration, and execution. No verified Kaggle leaderboard score is reported.
+\keywords{Fraud detection \and Gradient boosting \and Tabular learning \and ROC-AUC \and Model evaluation.}
+\end{abstract}
+\section{Data and the Evaluation Question}
+The task is to rank transactions by fraud probability. The competition evaluates ROC-AUC rather than thresholded accuracy~\cite{kaggle}. Its synthetic data support a modeling comparison, not evidence of performance on live transactions. All results come from saved runs dated 6 November 2026~\cite{evidence}.
+
+The data contain 699,960 labeled transactions, 11,689 positives, 299,984 test transactions, and 24 predictors covering amounts, activity, merchant risk, channels, devices, and risk indicators. The identifier is excluded. Baseline checks found no missing predictor values or duplicated training feature rows. Table~\ref{tab:split} defines the evaluation partitions.
+\begin{table}[H]
+\caption{Frozen stratified split, seed 20261106. The two inner partitions together form the development fitting set.}\label{tab:split}
+\centering\small\setlength{\tabcolsep}{8pt}
+\begin{tabular}{lrr}
+\toprule Partition & Transactions & Fraud labels\\\midrule
+Development fitting & 559,968 & 9,351\\
+\quad Inner training & 503,971 & 8,416\\
+\quad Inner selection & 55,997 & 935\\
+Outer development holdout & 139,992 & 2,338\\\bottomrule
+\end{tabular}
+\end{table}
+For positive and negative index sets $P$ and $N$, empirical AUC measures how scores $s_i$ order positive--negative pairs, giving ties half credit~\cite{auc}:
+\begin{equation}
+\widehat{\mathrm{AUC}}=\frac{1}{|P||N|}\sum_{i\in P}\sum_{j\in N}
+\left[\mathbf{1}(s_i>s_j)+\tfrac12\mathbf{1}(s_i=s_j)\right].
+\end{equation}
+AUC is a ranking measure, not classification accuracy or a test of probability calibration. No accuracy result is claimed here.
+\clearpage
+\section{Models and Completed Results}
+The linear baseline standardizes numeric features and one-hot encodes categorical features. It fits logistic regression with $C=1$, an L-BFGS iteration cap of 500, and no class weighting. The spline model replaces eight continuous predictors with cubic B-spline bases, allowing curved additive effects~\cite{spline}. Its selected configuration uses eight knots and $C=0.1$; it does not add explicit interactions between the spline terms.
+
+Both models map a score $z_i$ to $p_i=\sigma(z_i)$, where $\sigma(z)=(1+e^{-z})^{-1}$. For binary cross-entropy, the derivative with respect to the score is
+\begin{equation}
+\ell_i=-y_i\log p_i-(1-y_i)\log(1-p_i),\qquad
+\frac{\partial\ell_i}{\partial z_i}=p_i-y_i.
+\label{eq:loss}
+\end{equation}
+Gradient boosting instead constructs the score by adding trees,
+\begin{equation}
+F_M(x)=F_0(x)+\eta\sum_{m=1}^{M}h_m(x),\qquad p(x)=\sigma(F_M(x)).
+\end{equation}
+Successive trees use loss derivatives to improve predictions. This is not neural-network backpropagation through hidden layers. CatBoost and LightGBM provide different approaches to tree construction and categorical inputs~\cite{catboost,lightgbm}.
+
+The baseline CatBoost uses depth 6, learning rate 0.08, and 197 selected iterations from a cap of 200. Selection uses inner AUC with patience 80. Six LightGBM configurations are compared on the same inner split, with learning rate 0.04, a 1,500-tree cap, and patience 100. The selected raw-feature configuration uses 63 leaves, minimum child size 100, L2 regularization 10, and 243 boosting rounds. Selected recipes are refitted on the development fitting set before outer evaluation.
+\begin{table}[H]
+\caption{Completed local results on the identical 139,992-row outer development holdout. Values retain their recorded precision.}\label{tab:results}
+\centering\small\setlength{\tabcolsep}{8pt}
+\begin{tabular}{lr}
+\toprule Model & ROC-AUC\\\midrule
+Logistic regression & 0.9410061337880624\\
+Additive spline logistic regression & 0.9435481657852482\\
+Baseline CatBoost & 0.9442151782771007\\
+Selected LightGBM & 0.9442992026859772\\\bottomrule
+\end{tabular}
+\end{table}
+LightGBM's recorded advantage over baseline CatBoost is $8.40244088765596\times10^{-5}$. No confidence interval or significance test was computed; the ordering alone does not establish a reliable advantage. Feature-engineered LightGBM trials scored below the selected raw-feature trial on inner validation, but their hyperparameters also differed, preventing an isolated causal claim about feature engineering.
+
+A probability blend with equal LightGBM and longer CatBoost weights reached inner AUC 0.9480826766598741. Its outer evaluation and full-data refit were not completed. The existing 299,984-row submission CSV belongs to baseline CatBoost, not LightGBM or the blend. Its formatting and probability range were checked locally; submission acceptance and Kaggle scores remain unverified.
+\clearpage
+\section{How the Study Could Be Improved}
+\subsection{Measure Stability Before Expanding the Search}
+Repeated model comparison makes the outer holdout a development set. Future work should freeze candidate selection, use nested stratified cross-validation, and reserve an untouched evaluation set when available~\cite{nested}. A paired bootstrap of saved predictions could estimate uncertainty in the AUC difference, preserving each transaction's predictions across models. This measures holdout variability, not selection bias or variability from retraining.
+
+Customer identifiers and full timestamps are unavailable. Unseen-customer and future-period evaluation would require additional permitted data. Random stratification preserves label proportions but does not establish either form of generalization.
+\subsection{Test Features and Neural Models Fairly}
+Engineered candidates include financial and elapsed-time ratios, cyclic time encodings, risk-flag counts, and categorical crosses. A better ablation would hold hyperparameters and the split fixed while changing one feature family. Before real deployment, aggregate risk scores would also need a provenance check to establish that their inputs exist at decision time.
+
+A residual multilayer perceptron or a feature-tokenizing Transformer would provide a future comparison grounded in tabular deep-learning research~\cite{tabular}. No neural model was trained in these experiments. For a network with logit $z_\theta(x)$, Equation~\ref{eq:loss} gives the gradient of a regularized training objective
+\begin{equation}
+\nabla_\theta L=\frac{1}{n}\sum_{i=1}^{n}(p_i-y_i)\nabla_\theta z_\theta(x_i)
++\lambda\nabla_\theta R(\theta).
+\end{equation}
+Here $R$ is a proposed regularizer. Comparisons need identical data boundaries and declared tuning budgets. A CNN over arbitrarily ordered columns lacks an established neighborhood structure for these data.
+\subsection{Separate Ranking, Decisions, and Execution}
+Calibration and operating thresholds answer different questions from AUC. Future evaluation should add reliability diagrams, precision--recall analysis, and recall at a declared review capacity. Calibration must use data separate from model fitting~\cite{calibration}. A strictly increasing score transformation preserves AUC, so improving probability interpretation need not improve the competition score. Thresholds should follow explicit false-positive and missed-fraud costs rather than a desired accuracy percentage.
+
+Memory pressure interrupted longer refits. Future runs should finish one model stage at a time and preserve split identifiers, category mappings, model files, and prediction hashes. Scores must remain attached to their actual model and evaluation split. No training was resumed for this paper.
+
+\paragraph{Conclusion.} The completed runs support a local ranking baseline with a small observed LightGBM advantage. They do not establish a leaderboard result or a dependable blending improvement. The next step is an uncertainty-aware comparison and a traceable submission artifact.
+\clearpage
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{kaggle} Kaggle: Predicting Credit Card Fraud. Playground Series, Season 6, Episode 11. Competition overview, evaluation, and submission format (2026). \url{https://www.kaggle.com/competitions/playground-series-s6e11/overview}
+\bibitem{evidence} Sirivolu, N.: Credit fraud experiment records, 6 November 2026. Baseline, spline, and stopped-tuning results. Repository revision \texttt{aa0ff94372dce3bd4fe90db6af684540389c0518}. \url{https://github.com/nsirivolu27/kaggle-competitions/tree/aa0ff94372dce3bd4fe90db6af684540389c0518/results/fraud}
+\bibitem{auc} scikit-learn developers: \texttt{roc\_auc\_score}. API documentation. \url{https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html} (accessed 30 November 2026).
+\bibitem{spline} scikit-learn developers: \texttt{SplineTransformer}. API documentation. \url{https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.SplineTransformer.html} (accessed 30 November 2026).
+\bibitem{catboost} Prokhorenkova, L., Gusev, G., Vorobev, A., Dorogush, A.V., Gulin, A.: CatBoost: unbiased boosting with categorical features. Advances in Neural Information Processing Systems \textbf{31} (2018). \url{https://proceedings.neurips.cc/paper_files/paper/2018/hash/14491b756b3a51daac41c24863285549-Abstract.html}
+\bibitem{lightgbm} Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., Liu, T.-Y.: LightGBM: A highly efficient gradient boosting decision tree. Advances in Neural Information Processing Systems \textbf{30} (2017). \url{https://proceedings.neurips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html}
+\bibitem{nested} scikit-learn developers: Nested versus non-nested cross-validation. Model selection example. \url{https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html} (accessed 30 November 2026).
+\bibitem{tabular} Gorishniy, Y., Rubachev, I., Khrulkov, V., Babenko, A.: Revisiting deep learning models for tabular data. Advances in Neural Information Processing Systems \textbf{34} (2021). \url{https://proceedings.neurips.cc/paper_files/paper/2021/hash/9d86d83f925f2149e9edb0ac3b49229c-Abstract.html}
+\bibitem{calibration} scikit-learn developers: Probability calibration. User guide, Section 1.16. \url{https://scikit-learn.org/stable/modules/calibration.html} (accessed 30 November 2026).
+\end{thebibliography}
+\end{document}
+
