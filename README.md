@@ -1,29 +1,23 @@
-# Kaggle competitions
+# Kaggle Competitions
 
-Research papers and machine-learning experiments using Kaggle competition datasets.
+Research papers on knee MRI, abstract reasoning, and credit card fraud.
 
-## Completed papers
+## Research papers
 
-| Study | Paper |
+| Paper | Description |
 |---|---|
-| Knee MRI | [CNN Processing in Radiology](papers/rsna-knee-data-audit.pdf) |
-| ARC-AGI-2 | [Learning Rules from Examples](papers/arc-agi-2-research.pdf) |
-| Credit card fraud | [Ranking Performance and Paths to Improvement](papers/credit-card-fraud-research.pdf) |
+| [CNN Processing in Radiology: Knee MRI](papers/rsna-knee-data-audit.pdf) | MRI data analysis and a proposed CNN approach to abnormality detection. |
+| [Learning Rules from Examples: ARC-AGI-2](papers/arc-agi-2-research.pdf) | Research on learning transformations from examples and evaluating reasoning systems. |
+| [Credit Card Fraud Detection](papers/credit-card-fraud-research.pdf) | Four-page study of measured model results, key equations, and possible improvements. |
 
-All three papers are complete. This does not indicate a completed competition submission.
-
-## Current competition
-
-| Competition | Deadline | Status |
-|---|---|---|
-| [Credit card fraud detection](https://www.kaggle.com/competitions/playground-series-s6e11/overview) | November 30, 2026 | Models evaluated; training stopped |
-
-The target date follows the competition's written timeline. The deadline is 23:59 UTC.
+All three papers are complete. Paper completion does not indicate a scored competition submission.
 
 ## Credit fraud progress
 
-**0.9442992026859772 ROC-AUC — LightGBM**
+**0.9442992026859772 ROC-AUC — LightGBM, local validation.**
 
-Calculated locally on 139,992 held-out training transactions using the competition's ROC-AUC metric, which measures how well the model ranks fraudulent transactions above legitimate ones. This is a validation result, not a verified Kaggle leaderboard score.
+Calculated on 139,992 held-out training transactions using the competition's ROC-AUC metric: how well fraud predictions rank fraudulent transactions above legitimate ones. No Kaggle leaderboard score has been verified.
 
-[Detailed results](results/fraud/)
+[Competition](https://www.kaggle.com/competitions/playground-series-s6e11/overview) · Deadline: November 30, 2026, 23:59 UTC · Training stopped.
+
+[Experiment records](results/fraud/) · [Credit fraud LaTeX source](papers/credit-card-fraud-research.tex)
