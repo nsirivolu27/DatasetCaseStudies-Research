@@ -1,0 +1,22 @@
+{
+  "review_utc": "2026-12-03T01:26:44.350Z",
+  "review_local_date": "2026-12-02",
+  "competition": "playground-series-s6e11",
+  "published_final_deadline_utc": "2026-11-30T23:59:00Z",
+  "status": "published_deadline_passed_final_result_unverified",
+  "deadline_evidence": {
+    "source": "https://www.kaggle.com/competitions/playground-series-s6e11/overview/about-the-tabular-playground-series",
+    "observation": "Official overview text returned by web search, crawled today, lists November 30, 2026 and deadlines at 23:59 UTC.",
+    "interpretation": "The published deadline is in the past. A live closed-status indicator and final leaderboard were not readable."
+  },
+  "kaggle_public_score": null,
+  "kaggle_final_score": null,
+  "submission_acceptance": "unverified",
+  "access_limitation": "No configured Kaggle API credentials were detected; the public leaderboard page returned no readable content.",
+  "local_result_source": "results/fraud/2026-11-06-tuning-stopped.json",
+  "submission_artifact_source": "results/fraud/2026-11-06-baseline.json",
+  "score_provenance_note": "Best completed local validation belongs to LightGBM. The existing submission CSV belongs to baseline CatBoost. Neither establishes a Kaggle score.",
+  "training_resumed": false,
+  "outcome_tracking_complete": false,
+  "next_required_evidence": "Authenticated Kaggle submission history or a user-provided submission result showing the evaluated file and public or final score."
+}

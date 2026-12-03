@@ -18,6 +18,6 @@ All three papers are complete. Paper completion does not indicate a scored compe
 
 Calculated on 139,992 held-out training transactions using the competition's ROC-AUC metric: how well fraud predictions rank fraudulent transactions above legitimate ones. No Kaggle leaderboard score has been verified.
 
-[Competition](https://www.kaggle.com/competitions/playground-series-s6e11/overview) · Deadline: November 30, 2026, 23:59 UTC · Training stopped.
+[Competition](https://www.kaggle.com/competitions/playground-series-s6e11/overview) · Published deadline passed: November 30, 2026, 23:59 UTC · Final Kaggle result unverified · Training stopped.
 
 [Experiment records](results/fraud/) · [Credit fraud LaTeX source](papers/credit-card-fraud-research.tex)
