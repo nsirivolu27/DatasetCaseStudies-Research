@@ -1,0 +1,37 @@
+{
+  "competition": "playground-series-s6e11",
+  "review_utc": "2026-12-22T19:12:57.634Z",
+  "status": "completed",
+  "published_final_deadline_utc": "2026-11-30T23:59:00Z",
+  "metric": "ROC-AUC",
+  "overview": "https://www.kaggle.com/competitions/playground-series-s6e11/overview/about-the-tabular-playground-series",
+  "kaggle": {
+    "team": "Nihal Sirivolu",
+    "profile": "https://www.kaggle.com/sirvolu",
+    "entries": 1,
+    "final": {
+      "leaderboard": "private",
+      "rank": 3264,
+      "score": 0.94127,
+      "source": "https://www.kaggle.com/competitions/playground-series-s6e11/leaderboard?search=Sirivolu"
+    },
+    "public": {
+      "rank": 3173,
+      "score": 0.94556,
+      "source": "https://www.kaggle.com/competitions/playground-series-s6e11/leaderboard?search=Sirivolu&tab=public"
+    },
+    "verification": "Kaggle marked the private standings as final. Both tabs showed the same team, member profile and entry count.",
+    "submitted_model": null,
+    "submitted_file": null,
+    "attribution": "The leaderboard does not identify the uploaded file or model. Authenticated submission history was unavailable."
+  },
+  "local_validation": {
+    "model": "LightGBM",
+    "held_out_training_rows": 139992,
+    "roc_auc": 0.9442992026859772,
+    "source": "2026-11-06-tuning-stopped.json"
+  },
+  "local_artifact_note": "The local submission CSV came from the CatBoost baseline documented in 2026-11-06-baseline.json. Its presence does not establish which file Kaggle scored.",
+  "supersedes": "2026-12-02-deadline-review.json",
+  "outcome_tracking_complete": true
+}
