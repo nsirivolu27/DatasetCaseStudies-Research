@@ -1,4 +1,4 @@
-# Kaggle Competitions
+# Case Studies
 
 | Research paper | Description |
 |---|---|
