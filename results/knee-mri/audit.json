@@ -1,0 +1,59 @@
+{
+  "source": "Published knee MRI audit and original EDA findings, aggregate counts only",
+  "exams": 4407,
+  "series": 24371,
+  "fully_labeled": 58,
+  "unlabeled": 4349,
+  "partial": 0,
+  "positives": {
+    "Effusion": 35,
+    "Synovitis": 27,
+    "Medial Meniscus": 26,
+    "ACL": 24,
+    "Lateral Meniscus": 23,
+    "PF OA": 21,
+    "Contusion": 19,
+    "Fracture": 18,
+    "Medial OA": 15,
+    "Baker's": 12,
+    "Lateral OA": 11,
+    "MCL": 9
+  },
+  "affected_reports": 87,
+  "replacements": 228,
+  "languages": {
+    "en": 1736,
+    "es": 682,
+    "tr": 546,
+    "hr": 406,
+    "el": 321,
+    "de": 262,
+    "bg": 220,
+    "nl": 153,
+    "fr": 81
+  },
+  "vendors": {
+    "siemens": 1951,
+    "philips": 1301,
+    "ge": 905,
+    "Canon/Toshiba": 226,
+    "Fujifilm/Hitachi": 24
+  },
+  "slot_counts": {
+    "sag_fluid": 4150,
+    "cor_fluid": 4248,
+    "ax_fluid": 4407,
+    "sag_t1": 4266
+  },
+  "groups": 24,
+  "smallest": 13,
+  "largest": 590,
+  "fold_sizes": [
+    869,
+    865,
+    870,
+    880,
+    865
+  ],
+  "groups_crossing_folds": 0
+}

@@ -1,0 +1,22 @@
+{
+  "positives": 2338,
+  "negatives": 137654,
+  "models": {
+    "Logistic regression": {
+      "wins": 302848758,
+      "ties": 0
+    },
+    "CatBoost": {
+      "wins": 303881541,
+      "ties": 0
+    },
+    "Spline logistic regression": {
+      "wins": 303666873,
+      "ties": 0
+    },
+    "LightGBM": {
+      "wins": 303908583,
+      "ties": 0
+    }
+  }
+}

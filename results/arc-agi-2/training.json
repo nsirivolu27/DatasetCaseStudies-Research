@@ -1,0 +1,20 @@
+{
+  "budget": 18,
+  "tasks": 1000,
+  "queries": 1076,
+  "first_correct": 12,
+  "either_correct": 12,
+  "rescued": 0,
+  "S1": "3/269",
+  "S2": "3/269",
+  "gain": "0",
+  "gain_bootstrap_95_nearest_rank": [
+    "0",
+    "0"
+  ],
+  "all_queries_correct": 12,
+  "correct_below_top_two": 0,
+  "absent_from_pool": 1064,
+  "programs_checked": 12966,
+  "mean_programs_per_task": "6483/500"
+}
